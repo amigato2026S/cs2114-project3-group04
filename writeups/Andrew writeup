@@ -1,0 +1,19 @@
+# Project 3 Individual Writeup — Andrew Park
+
+### 1. What changed from the spec, and why?
+We took out the interactive cooking gameplay and live countdown timers because they were too hard to build in a simple console app with Scanner inputs. Instead, we focused on making sure our PQueue sorted orders right, adding a multi-item menu, and catching bad inputs in Main.
+
+### 2. What does "separation of concerns" mean to you after this project?
+Before this, I thought it just meant putting classes in different files. Now I see it means keeping data and logic separate from printing and user input, so PQueue and FoodOrder don't need to know anything about Scanner or the console.
+
+### 3. Where did keeping the model and view apart pay off?
+When I updated Main to add a full menu list, multiple items per order, and typo checks, I didn't have to touch PQueue or FoodOrder at all. All our old JUnit tests still passed right away.
+
+### 4. What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
+Adding priority orders and wait-time tracking showed that Main was doing both input validation and console printing at the same time. If we started over, I would make a separate class just for printing menus and status messages.
+
+### 5. Where did MVC feel like overhead, and how did you handle it?
+At first, we accidentally listed cookingClass as a View in our spec, so we ended up with two different console loops in Main and runInteractiveSession(). To fix that, we kept all user input and printing in Main and only used cookingClass to track whether the kitchen was busy.
+
+### 6. How did your approach to using GenAI shift across all three projects?
+In the earlier projects, I mostly used GenAI when I wasn't sure how to start writing code. By Project 3, I used it more for checking where bad-input checks should go in Main and helping me clean up the menu selection loop without breaking my teammates' classes.
