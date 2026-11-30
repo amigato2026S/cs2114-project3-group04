@@ -1,8 +1,21 @@
-*/
+/**
   What changed from the spec, and why?
+    The methods, specifically for the Order class was different. Since I was working that class I understood that you have to change a couple things regarding
+    priorities and the specific calling of what a method should do. If I have a couple methods that relatively do the same thing, I could just combine and
+    organize the code better. I realized that handling the time aspect was not only difficult, but intriguing. I researched the javadocs of both queues and time
+    to best implement the code and eventually add parameters.
   What does “separation of concerns” mean to you after this project?
+    Separation of concerns means to me that in a specific party of people, each person chooses a specific task of a collective initiative to accomplish. In a
+    group setting, each person has their own share of accomplishing a project. 
   Where did keeping the model and view apart pay off?
+    I think with implementing the code to the main class, seeing how the code works as a whole and comparing that to what we had before paid off. 
   What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
+    It made the design more intuitive and, I hope, more interactive. I would try to start earlier and communicate better on the reveal if I started over. 
   Where did MVC feel like overhead, and how did you handle it?
+    It felt a little daunting to handle with a group on how exactly everything was going to come together. But fortunately, we were able to communicate on
+    who gets what and how to interact with the classes. 
   How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each deliverable.)
+    I felt a little more comfortable approaching it for help. I thought that it being a resource that was heavily encouraged allowed me to feel more and more
+    open to taking creative liberties throughout each project. I was more interactive with groups and I had to evaluate further how an AI tool could help me 
+    and still get the job done. 
 */
