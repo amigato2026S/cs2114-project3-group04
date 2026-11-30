@@ -1,7 +1,17 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
     private static final int MAX_CAPACITY = 10;
+    private static final String[] MENU_ITEMS = {
+        "Cheeseburger",
+        "Bacon Cheeseburger",
+        "Veggie Burger",
+        "Fries",
+        "Coke"
+    };
+
     private PQueue<Order> orderQueue;
     private cookingClass cookingView;
     private Scanner scanner;
@@ -59,25 +69,98 @@ public class Main {
     }
 
     private void promptOrderInput(boolean isPriority) {
+        if (orderQueue.size() >= MAX_CAPACITY) {
+            System.out.println("Kitchen is full! Please wait before adding more orders.");
+            return;
+        }
+
         System.out.print("Enter customer name: ");
         String name = scanner.nextLine();
 
-        System.out.print("Enter burger recipe (e.g., Cheeseburger): ");
-        String recipe = scanner.nextLine();
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("Please enter a valid customer name.");
+            return;
+        }
+
+        String combinedRecipe = promptMenuSelection();
+        if (combinedRecipe == null) {
+            return;
+        }
 
         if (isPriority) {
-            handlePriorityOrder(name, recipe);
+            handlePriorityOrder(name, combinedRecipe);
         } else {
-            handleAddOrder(name, recipe);
+            handleAddOrder(name, combinedRecipe);
         }
+    }
+
+    private void displayMenu() {
+        System.out.println("\n--- Hokie Burgeria Menu ---");
+        for (int i = 0; i < MENU_ITEMS.length; i++) {
+            System.out.println((i + 1) + ". " + MENU_ITEMS[i]);
+        }
+        System.out.println("---------------------------");
+    }
+
+    private String promptMenuSelection() {
+        List<String> selectedItems = new ArrayList<>();
+        displayMenu();
+
+        while (true) {
+            System.out.print("Select item (1-" + MENU_ITEMS.length + " or exact name, 'done' to finish): ");
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equalsIgnoreCase("done")) {
+                if (selectedItems.isEmpty()) {
+                    System.out.println("Please select at least one item before finishing.");
+                    continue;
+                }
+                break;
+            }
+
+            String matchedItem = matchMenuItem(choice);
+            if (matchedItem != null) {
+                selectedItems.add(matchedItem);
+                System.out.println("  + Added: " + matchedItem + " (Current items: " + selectedItems.size() + ")");
+            } else {
+                System.out.println("Invalid menu item. Please enter a valid number (1-"
+                    + MENU_ITEMS.length + ") or exact menu name.");
+            }
+        }
+
+        return String.join(", ", selectedItems);
+    }
+
+    private String matchMenuItem(String input) {
+        if (input == null || input.isEmpty()) {
+            return null;
+        }
+
+        try {
+            int index = Integer.parseInt(input) - 1;
+            if (index >= 0 && index < MENU_ITEMS.length) {
+                return MENU_ITEMS[index];
+            }
+            return null;
+        } catch (NumberFormatException e) {
+            
+        }
+
+        for (String item : MENU_ITEMS) {
+            if (item.equalsIgnoreCase(input)) {
+                return item;
+            }
+        }
+
+        return null;
     }
 
     // ----------------------------------------------------------
     /**
-     * Place a description of your method here.
-     * @param customerName
-     * @param recipe
-     * @return
+     * Validates input strings and adds a regular order to the queue.
+     * @param customerName the customer's name
+     * @param recipe the selected menu items
+     * @return true if added successfully, false otherwise
      */
     public boolean handleAddOrder(String customerName, String recipe) {
         if (customerName == null || customerName.trim().isEmpty()) {
@@ -86,7 +169,8 @@ public class Main {
         }
 
         if (recipe == null || recipe.trim().isEmpty()) {
-            recipe = "Standard Burger";
+            System.out.println("Please select at least one valid menu item.");
+            return false;
         }
 
         if (orderQueue.size() >= MAX_CAPACITY) {
@@ -102,7 +186,7 @@ public class Main {
             return false;
         }
 
-        System.out.println("Order added successfully for " + customerName.trim() + " (" + recipe.trim() + ").");
+        System.out.println("Order added successfully for " + customerName.trim() + " [" + recipe.trim() + "].");
         return true;
     }
 
@@ -113,7 +197,8 @@ public class Main {
         }
 
         if (recipe == null || recipe.trim().isEmpty()) {
-            recipe = "Priority Deluxe Burger";
+            System.out.println("Please select at least one valid menu item.");
+            return;
         }
 
         if (orderQueue.size() >= MAX_CAPACITY) {
@@ -129,7 +214,7 @@ public class Main {
             return;
         }
 
-        System.out.println("[PRIORITY] Rush order added for " + customerName.trim() + "!");
+        System.out.println("[PRIORITY] Rush order added for " + customerName.trim() + " [" + recipe.trim() + "]!");
     }
 
     public void handleServeOrder() {
@@ -144,7 +229,7 @@ public class Main {
         if (finished != null) {
             finished.serveOrder();
             long seconds = finished.getTime().toSeconds();
-            System.out.println("Served: " + finished.getRecipe() + " for "
+            System.out.println("Served: [" + finished.getRecipe() + "] for "
                 + finished.getCustomerName() + " (Priority: " + finished.isPriority()
                 + ", Wait time: " + seconds + "s)");
         }
